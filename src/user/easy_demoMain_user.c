@@ -1,3 +1,11 @@
+/**
+ * USER-OWNED FILE - GENERATED ONCE BY HONEYGUI AUTOGEN.
+ * This file is not overwritten after creation; edit it freely.
+ */
+/**
+ * USER-OWNED FILE - GENERATED ONCE BY HONEYGUI AUTOGEN.
+ * This file is not overwritten after creation; edit it freely.
+ */
 #include "easy_demoMain_user.h"
 
 #include <math.h>
@@ -198,6 +206,7 @@ static void fox_animation_update_cb(void *obj, gui_event_t *e)
     {
         cur_anim = (cur_anim + 1) % anim_count;
         l3_gltf_set_active_animation(fox_3d, cur_anim);
+        
     }
 }
 
@@ -417,6 +426,7 @@ static void switch_mainface(gui_obj_t *parent)
         gui_obj_create_timer(GUI_BASE(lite3d_fox), 20, true, fox_rotate_animation);
 
         gui_lite3d_on_click(lite3d_fox, fox_animation_update_cb, NULL);
+        gui_lite3d_set_cache_clean(lite3d_fox, true);
         break;
     }
     case SRC_IMG_SPATIAL:
@@ -488,7 +498,7 @@ static void switch_mainface(gui_obj_t *parent)
     }
     case SRC_DICE:
     {
-        extern void dice_demo(gui_obj_t *parent);
+        extern int dice_demo(gui_obj_t *parent);
         gui_obj_t *dice_root = gui_obj_create(win, "dice_root", 0, 0, 0, 0);
         dice_demo((void *)dice_root);
         break;
